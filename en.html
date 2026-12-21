@@ -150,7 +150,19 @@ html[lang=en] #dir button{font-size:.86em}
 }
 @media(max-width:359px){header h1{font-size:1.25rem}#guide{font-size:.93em}}
 
-</style></head>
+
+#authorDialog{width:min(440px,92vw);max-height:85vh;overflow:auto;padding:23px;color:#132542;border:1px solid #cdd9ed;border-radius:14px;background:white;box-shadow:0 16px 65px #0e204145;text-align:left}
+#authorDialog::backdrop{background:#112a485c}
+#authorDialog h2{color:#132542;font-size:21px;font-weight:750;line-height:1.5;margin:0}
+#authorDialog p{margin:.78em 0;font-size:15px;line-height:1.65;color:#445573}
+#authorDialog a{display:block;font-size:15px;color:#1445bc;text-decoration:underline;padding:8px 0;line-height:1.6;width:100%}
+#authorDialog button{width:100%;margin:14px 0 0;padding:12px;border:0;border-radius:8px;color:white;background:#19385a;text-align:center;cursor:pointer;justify-content:center;min-height:44px;font-weight:650}
+@media print{#authorDialog,#authorOpen{display:none!important}}
+
+ #extras #authorOpen{width:fit-content;background:none;color:#1744b7;border:0;padding:0;min-height:36px;cursor:pointer;text-align:left;font:inherit}
+ #extras #authorOpen:hover{text-decoration:underline}
+ :lang(zh) .onlyEnglish,:lang(en) .onlyChinese{display:none!important}
+ </style></head>
 <body>
 <header>
   <h1><svg viewBox="0 0 52 40" aria-hidden="true"><path d="M1 20 22 3a4 4 0 0 1 3-1l24 2q3 0 .6 2.5L31 23a4 4 0 0 1-3 1L2 22q-3 0-1-2ZM12 25l17 1.4a6 6 0 0 0 4-1.4l7-6 9 1q3 0 1 2L32 37a4 4 0 0 1-3 1L2 36Q0 36 2 34Z" fill="currentColor"/></svg><span data-t="name">TilePrint</span></h1>
@@ -202,7 +214,7 @@ html[lang=en] #dir button{font-size:.86em}
 <section id="extras">
  <a id="how" href="print-a-poster.html" target="_blank" rel="noopener" data-zh="a4-poster-guide.html" data-en="print-a-poster.html"><i data-icon="book"></i><span data-t="how">Print a poster on four sheets at home</span></a>
  <a id="offline" href="https://jn-growth.github.io/tileprint-studio/en.html" download="TilePrint-en.html"><i data-icon="down"></i><span data-t="offline">Save offline</span></a>
- <p data-t="tip">Select any sheet to reprint it</p>
+<button class="plain" type="button" id="authorOpen" aria-haspopup="dialog" aria-controls="authorDialog"><span class="onlyChinese">联系作者</span><span class="onlyEnglish">Contact author</span></button> <p data-t="tip">Select any sheet to reprint it</p>
 </section></aside>
 </main>
 <div id="message" role="status" hidden></div>
@@ -690,4 +702,15 @@ language()
 localizeLinks()
 
 
-</script></body></html>
+</script><dialog id="authorDialog" aria-label="Contact author"><div class="onlyChinese"><h2>拼印室 · 联系作者</h2>
+ <p>登录 GitHub 后可以公开提问。请用示例数据描述问题，之后可在同一条留言下查看回复。</p>
+ <p>不要上传原图、名单、订单截图、手机号或其他个人信息。</p>
+ <a href="https://github.com/jn-growth/tileprint-studio/issues/new?title=%E6%8B%BC%E5%8D%B0%E5%AE%A4%20%E4%BD%BF%E7%94%A8%E5%8F%8D%E9%A6%88" target="_blank" rel="noopener noreferrer">在 GitHub 公开留言 ↗</a><a href="https://github.com/jn-growth/tileprint-studio/issues" target="_blank" rel="noopener noreferrer">查看已有问题 ↗</a></div><div class="onlyEnglish"><h2>Contact the TilePrint author</h2><p>Sign in to GitHub to ask a public question. Use sample data and check the same thread for replies.</p><p>Keep names, contact details, orders and private images out of public posts.</p>
+ <a href="https://github.com/jn-growth/tileprint-studio/issues/new?title=TilePrint%20feedback" target="_blank" rel="noopener noreferrer">Post a public issue on GitHub ↗</a><a href="https://github.com/jn-growth/tileprint-studio/issues" target="_blank" rel="noopener noreferrer">Read existing issues ↗</a></div>
+ <button id="authorClose" type="button"><span class="onlyChinese">关闭</span><span class="onlyEnglish">Close</span></button></dialog>
+ <script>(()=>{
+ const popup=document.getElementById('authorDialog')
+ popup.addEventListener('keydown',e=>e.stopPropagation())
+ document.getElementById('authorOpen').onclick=()=>{popup.setAttribute('aria-label',document.documentElement.lang==='en'?'Contact author':'联系作者');popup.showModal()}
+ document.getElementById('authorClose').onclick=()=>popup.close()
+ })()</script></body></html>
